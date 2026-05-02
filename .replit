@@ -1,0 +1,39 @@
+run = "node index.js"
+entrypoint = "index.js"
+language = "nodejs"
+modules = ["nodejs-20"]
+
+[nix]
+channel = "stable-22_11"
+packages = ["unzip"]
+
+[env]
+APP_URL = "https://your-repl-name.your-username.repl.co"
+
+[packager]
+language = "nodejs"
+
+[packager.features]
+packageSearch = true
+guessImports = true
+enabledForHosting = true
+
+[languages.javascript]
+pattern = "**/{*.js,*.jsx}"
+
+[languages.javascript.languageServer]
+start = "typescript-language-server --stdio"
+
+[unitTest]
+language = "nodejs"
+
+[deployment]
+run = ["sh", "-c", "node index.js"]
+deploymentTarget = "cloudrun"
+
+[agent]
+expertMode = true
+
+[[ports]]
+localPort = 5000
+externalPort = 80
